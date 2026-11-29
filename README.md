@@ -7,7 +7,7 @@
 ## 六个项目
 
 | [![运输船：货舱甲板上的 AK-47、集装箱和木箱](docs/gallery/transport-ship.jpg)](cf-transport-ship/) | [![鹈鹕骑行：戴珊瑚红头盔、系薄荷绿围巾的鹈鹕骑着巡航车沿海边公路前行，右手边是海](docs/gallery/pelican-ride.jpg)](pelican-bike/) | [![QQ飞车：跨海大桥上，几辆车开向一排带问号的道具箱，远处是斜拉桥塔和 NOVA 拱门](docs/gallery/qq-speed.jpg)](qq-speed/) | [![深海王城：石桥的尽头是南门的方堡和一对圆锥顶的圆塔，门洞里的灯亮着，两旁立着拄三叉戟的守望者石像](docs/gallery/sunken-castle.jpg)](sunken-castle/) | [![秋千跳跳：云海上的浮岛各吊着一个秋千，系红围巾的白兔站在金色的秋千上，身后一只踩着风暴云的狼追过来](docs/gallery/swing-hop.jpg)](swing-hop/) | [![海克斯大乱斗：极光之夜的石桥上，安妮把提伯斯丢进人堆，一头浑身是橙色裂纹的炭壳巨熊站在火光里，两旁是举着武器的英雄，栏杆上一排石像和火盆](docs/gallery/lol-aram.jpg)](lol-aram/) |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 
 ### [运输船 · Transport Ship](cf-transport-ship/)
 
