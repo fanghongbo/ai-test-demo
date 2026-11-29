@@ -1,0 +1,50 @@
+$ python -X utf8 tools/qa/audio_check.py
+# 2026-11-29 01:32，48 秒，通过
+
+离线渲染 33 个声音：
+  uiHover        peak 0.030  rms 0.0009  响了 0.02 秒
+  uiClick        peak 0.156  rms 0.0038  响了 0.05 秒
+  uiBuy          peak 0.151  rms 0.0083  响了 0.16 秒
+  uiSell         peak 0.132  rms 0.0073  响了 0.16 秒
+  uiDeny         peak 0.047  rms 0.0031  响了 0.07 秒
+  uiLevel        peak 0.147  rms 0.0115  响了 0.23 秒
+  hit            peak 0.352  rms 0.0113  响了 0.05 秒
+  crit           peak 0.510  rms 0.0198  响了 0.11 秒
+  shot           peak 0.054  rms 0.0015  响了 0.03 秒
+  swing          peak 0.027  rms 0.0008  响了 0.05 秒
+  cast           peak 0.101  rms 0.0059  响了 0.32 秒
+  turret         peak 0.097  rms 0.0038  响了 0.12 秒
+  shield         peak 0.078  rms 0.0050  响了 0.15 秒
+  stun           peak 0.197  rms 0.0041  响了 0.05 秒
+  death          peak 0.374  rms 0.0383  响了 0.40 秒
+  boom           peak 0.573  rms 0.0700  响了 0.61 秒
+  recall         peak 0.130  rms 0.0303  响了 1.43 秒
+  pop            peak 0.111  rms 0.0052  响了 0.08 秒
+  chime          peak 0.145  rms 0.0133  响了 0.39 秒
+  whoosh         peak 0.100  rms 0.0058  响了 0.32 秒
+  zap            peak 0.237  rms 0.0060  响了 0.10 秒
+  potion         peak 0.176  rms 0.0120  响了 0.33 秒
+  stasis         peak 0.301  rms 0.0397  响了 1.15 秒
+  crackle        peak 0.078  rms 0.0034  响了 0.77 秒
+  hum            peak 0.220  rms 0.0187  响了 0.64 秒
+  stingKill      peak 0.200  rms 0.0145  响了 0.33 秒
+  stingMulti     peak 0.207  rms 0.0205  响了 0.38 秒
+  stingDeath     peak 0.193  rms 0.0165  响了 0.57 秒
+  stingEvent     peak 0.266  rms 0.0318  响了 1.00 秒
+  stingWin       peak 0.302  rms 0.0413  响了 1.96 秒
+  stingLose      peak 0.259  rms 0.0314  响了 1.61 秒
+  stingLevel     peak 0.159  rms 0.0169  响了 0.40 秒
+  rumble         peak 0.459  rms 0.0603  响了 0.67 秒
+audio context: {"started": true, "state": "running", "rate": 44100, "now": 0.76, "nowEnd": 35.46, "muted": false, "level": 0.7}
+  ambience             peak 0.1089  rms 0.0285
+  stinger              peak 0.1311  rms 0.0323
+  volume_03            peak 0.0384  rms 0.0097
+  volume_085           peak 0.0794  rms 0.0221
+  muted                peak 0.0000  rms 0.0000
+  unmuted              peak 0.1166  rms 0.0309
+  preset_dusk          peak 0.0764  rms 0.0193
+  preset_blizzard      peak 0.0940  rms 0.0283
+  preset_aurora        peak 0.0135  rms 0.0031
+  preset_day           peak 0.0126  rms 0.0031
+  in_game_ambience     peak 0.0138  rms 0.0038
+AUDIO OK

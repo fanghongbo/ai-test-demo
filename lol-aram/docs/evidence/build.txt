@@ -1,0 +1,9 @@
+$ node build.mjs --prod
+# 2026-11-29 01:28，0 秒，通过
+
+[build] built app.js (prod)
+
+  app.js      957.0kb
+  app.js.map    4.1mb
+
+Done in 102ms

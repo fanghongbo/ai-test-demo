@@ -1,0 +1,21 @@
+{
+  "name": "lol-aram",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "海克斯大乱斗 - 单路全随机 5v5 的 MOBA 网页游戏（Three.js r180，全部程序化，零外部资源）",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "prod": "node build.mjs --prod",
+    "test": "node --test tests/",
+    "qa": "python -X utf8 tools/qa/run_all.py",
+    "serve": "node tools/serve.mjs 5375"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

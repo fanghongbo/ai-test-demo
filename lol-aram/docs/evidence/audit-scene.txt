@@ -1,0 +1,9 @@
+$ python -X utf8 tools/qa/audit_scene.py
+# 2026-11-29 01:35，155 秒，通过
+
+标题画面： {"mesh": 215, "instanced": 15, "skinned": 12, "points": 4, "line": 10, "sprite": 0, "lights": {"DirectionalLight": 1, "HemisphereLight": 1, "PointLight": 12}, "noMat": 0, "nan": 0, "zeroScale": 0, "visible": 181, "tex": {"map1023": [1024, 1024], "aoMap1023": [1024, 1024], "normalMap1023": [1024, 1024], "roughnessMap1023": [1024, 1024], "metalnessMap1023": [1024, 1024]}, "big": [], "tris": 823842, "hidden": 48, "calls": 508, "programs": 76, "mem": {"geometries": 132, "textures": 90}, "prewarmMs": 2009, "prewarmParts": [24, 878, 1107], "gl": {"maxTex": 16384, "pointLights": false}, "lightsCount": {"point": null}}
+第 10 分钟（巨兽在场）： {"calls": 523, "tris": 880986, "programs": 78, "mem": {"geometries": 135, "textures": 91}, "mesh": 227, "visible": 153, "hidden": 92, "lights": {"DirectionalLight": 1, "HemisphereLight": 1, "PointLight": 12}}
+统计： {"calls": 523, "tris": 880986, "programs": 78, "textures": 91, "geometries": 135, "prewarmMs": 2009, "texMs": 1665, "skyMs": 26, "simTime": 610, "units": 44, "particles": 74, "vfx": {"flyers": 2, "zones": 0, "decals": 0, "beams": 0}, "fps": 0, "frameMs": 116.7, "worstMs": 17, "autoLevel": 2}
+连换四局之后的显存计数： [{'geometries': 96, 'textures': 88, 'programs': 71, 'scene': 38, 'units': 10}, {'geometries': 93, 'textures': 86, 'programs': 70, 'scene': 38, 'units': 10}, {'geometries': 93, 'textures': 86, 'programs': 88, 'scene': 38, 'units': 10}, {'geometries': 96, 'textures': 88, 'programs': 89, 'scene': 38, 'units': 10}]
+画面：标题 508 次绘制 / 823842 个三角形 / 76 个着色器程序；10 分钟巨兽战 523 次 / 880986 个三角形 / 78 个程序
+AUDIT OK

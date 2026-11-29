@@ -1,0 +1,19 @@
+$ python -X utf8 tools/qa/gallery.py --out docs/gallery
+# 2026-11-29 01:37，76 秒，通过
+
+gallery -> docs\gallery\lane.jpg  1280x720  {"t": 50.7, "minions": [6, 6]}
+gallery -> docs\gallery\fight.jpg  1280x720  {"t": 75.7, "score": 96, "crowd": 7, "hp": 620, "fx": {"flyers": 6, "zones": 1, "decals": 1, "beams": 0}}
+gallery -> docs\gallery\night.jpg  1280x720  {"t": 71.7, "score": 102, "crowd": 8, "hp": 721, "fx": {"flyers": 3, "zones": 1, "decals": 3, "beams": 0}}
+gallery -> docs\gallery\blizzard.jpg  1280x720  {"t": 31.7, "score": 110, "crowd": 9, "hp": 608, "fx": {"flyers": 1, "zones": 1, "decals": 2, "beams": 0}}
+gallery -> docs\gallery\boss.jpg  1280x720  {"bossHp": 5672, "slams": 1}
+gallery -> docs\gallery\tibbers.jpg  1280x720  {"cast": true, "tibbers": true}
+gallery -> docs\gallery\sled.jpg  1280x720  {"riding": true, "x": -2433, "air": [true, true]}
+gallery -> docs\gallery\push.jpg  1280x720  {"turret": 538, "of": 1900}
+gallery -> docs\gallery\shop.jpg  1280x720  1
+gallery -> docs\gallery\victory.jpg  1280x720  0
+gallery -> docs\gallery\boss-cine.jpg  1280x720  {"bossHp": 5419, "slams": 1}
+gallery -> docs\gallery\sled-cine.jpg  1280x720  {"riding": true, "x": -2433, "air": [true, true]}
+gallery -> docs\gallery\title.jpg  1280x720
+gallery -> docs\gallery\cover.jpg  1280x720  {"t": 36.4, "same": true, "tibbers": "pet"}
+gallery -> docs\gallery\select.jpg  1280x720
+gallery -> docs\gallery\mobile.jpg  1688x780  {"t": 50.7, "minions": [6, 6]}

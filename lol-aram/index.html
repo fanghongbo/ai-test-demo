@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>海克斯大乱斗 · 嚎哭深渊</title>
+  <meta name="description" content="单路全随机 5v5 的 MOBA 网页游戏：一座横跨冰渊的巨桥，十一位英雄，随机的海克斯事件。Three.js 实时渲染的 3D 写实画面，全部程序化生成，不带任何图片或模型文件。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <canvas id="overlay"></canvas>
+
+  <div id="load">
+    <div class="mark">海克斯大乱斗</div>
+    <div id="loadText">正在升起天空…</div>
+    <div class="bar"><i id="loadBar"></i></div>
+  </div>
+  <div id="error" hidden></div>
+
+  <!-- 玩的时候的界面 -->
+  <div id="hud" hidden>
+    <div id="topbar"><span class="score blue" id="scoreBlue">0</span><span id="timer">00:00</span><span class="score red" id="scoreRed">0</span></div>
+    <div id="announce"></div>
+    <div id="banner" hidden><h3 id="bannerName"></h3><p id="bannerDesc"></p><i id="bannerBar"></i></div>
+    <ul id="killfeed"></ul>
+    <p id="toast"></p>
+
+    <div id="bottom">
+      <div class="portrait"><canvas id="portrait" width="112" height="112"></canvas><span class="lvl" id="lvl">1</span></div>
+      <div class="vitals">
+        <div class="bar hp"><i id="hpFill"></i><i id="hpGhost"></i><b id="hpText"></b></div>
+        <div class="bar mp"><i id="mpFill"></i><b id="mpText"></b></div>
+      </div>
+      <div class="abilities" id="abilities"></div>
+      <div class="sums" id="sums"></div>
+      <div class="items"><p id="gold">1500</p><div class="grid" id="items"></div></div>
+      <div class="stats"><b id="kda">0 / 0 / 0</b><span id="cs">补刀 0</span></div>
+    </div>
+    <canvas id="minimap" width="420" height="200"></canvas>
+    <div id="dead" hidden><b>你已阵亡</b><span id="deadTimer"></span><small>等待复活，或者按 Tab 看战况</small></div>
+    <div id="tip" hidden></div>
+    <button id="menuBtn" class="ghost" title="菜单（Esc）">☰</button>
+  </div>
+
+  <div id="scoreboard" hidden></div>
+  <div id="shop" hidden></div>
+
+  <!-- 标题画面：后面是一局机器人自己在打 -->
+  <section id="title" class="screen" aria-label="标题画面">
+    <div class="titleBox">
+      <p class="kicker">嚎哭深渊 · 单路全随机 5v5</p>
+      <h1 class="logo">海克斯大乱斗</h1>
+      <p class="en">HEXTECH MAYHEM</p>
+      <p class="sub">一座横跨冰渊的巨桥，十一位英雄随机上场，推倒对面的枢纽。<br>战斗中途会有海克斯事件搅局。</p>
+      <nav class="menu">
+        <button class="big" data-act="start">开始游戏<small>空格 / 回车</small></button>
+        <div class="minor">
+          <button data-act="how">怎么玩</button>
+          <button data-act="settings">设置</button>
+        </div>
+      </nav>
+      <p class="credit">本项目由 GLM-5.4 开发</p>
+      <p class="fine">非商业的同人练习作品，与 Riot Games 没有关系</p>
+    </div>
+  </section>
+
+  <!-- 选人 -->
+  <section id="select" class="screen" hidden aria-label="选择英雄">
+    <div class="selectBox">
+      <header><h2>随机分配</h2><p>这一局你的候选英雄。选一个，再选两个召唤师技能。</p><span class="clock" id="selClock">40</span></header>
+      <div class="bench" id="bench"></div>
+      <div class="pickRow">
+        <div class="detail" id="pickDetail"></div>
+        <div class="sumsPick"><h4>召唤师技能</h4>
+          <div class="slots"><span>D</span><span>F</span></div>
+          <div class="sumGrid" id="sumGrid"></div>
+        </div>
+      </div>
+      <footer><button id="reroll">重新随机<small>剩余 2 次</small></button><button class="big" id="confirm">进入战场<small>回车</small></button></footer>
+    </div>
+  </section>
+
+  <!-- 结算 -->
+  <section id="end" class="screen" hidden aria-label="结算">
+    <div class="endBox">
+      <h1 id="endTitle">胜利</h1>
+      <p id="endSub"></p>
+      <div id="endBoard"></div>
+      <nav class="menu"><button class="big" data-act="again">再来一局<small>空格 / 回车</small></button><div class="minor"><button data-act="title">回到标题</button></div></nav>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <div id="settings" class="modal" hidden>
+    <div class="modalBox">
+      <h2>设置</h2>
+      <label>画质<select id="setQuality"><option value="auto">自动</option><option value="0">流畅</option><option value="1">均衡</option><option value="2">极致</option></select></label>
+      <label>天气<select id="setPreset"><option value="blizzard">暴风雪</option><option value="dusk">黄昏</option><option value="aurora">极光之夜</option></select></label>
+      <label>音量<input id="setVolume" type="range" min="0" max="100" value="70"></label>
+      <label>镜头速度<input id="setCamSpeed" type="range" min="50" max="200" value="100"></label>
+      <label class="check"><input id="setQuick" type="checkbox" checked>快捷施法（按了就放，不再点一下确认）</label>
+      <label class="check"><input id="setAutoLevel" type="checkbox">自动加点（不给加点留点）</label>
+      <label class="check"><input id="setEdgePan" type="checkbox">鼠标贴着窗口边时平移镜头</label>
+      <label class="check"><input id="setShake" type="checkbox" checked>大技能时镜头震动</label>
+      <label class="check"><input id="setAutoBuy" type="checkbox">泉水里自动买推荐装备</label>
+      <nav class="menu"><button class="big" data-act="closeSettings">完成<small>Esc</small></button></nav>
+    </div>
+  </div>
+
+  <!-- 怎么玩 -->
+  <div id="how" class="modal" hidden>
+    <div class="modalBox wide">
+      <h2>怎么玩</h2>
+      <div class="cols">
+        <div><h4>操作</h4><ul>
+          <li><b>右键</b> 走过去；点在敌人身上是攻击</li>
+          <li><b>A + 左键</b> 走过去，路上见到敌人就打</li>
+          <li><b>Q W E R</b> 技能；<b>Ctrl + 技能</b> 加点</li>
+          <li><b>D F</b> 召唤师技能，<b>B</b> 回城，<b>S</b> 站住</li>
+          <li><b>1 – 6</b> 用装备的主动效果，<b>P</b> 商店</li>
+          <li><b>滚轮</b> 缩放，<b>Y</b> 锁 / 解锁镜头，<b>空格</b> 回到英雄身上</li>
+          <li><b>Tab</b> 战绩板，<b>Esc</b> 菜单</li>
+        </ul></div>
+        <div><h4>规则</h4><ul>
+          <li>一条路，两边各三座防御塔（外塔、内塔、枢纽塔）和一座枢纽。先推倒对面枢纽的一方赢</li>
+          <li>外面的塔不倒，里面的塔无敌；枢纽塔不倒，枢纽无敌</li>
+          <li>补到小兵的最后一刀才有金币。击杀英雄、推塔都有赏金</li>
+          <li>升级后给技能加点，大招要 6 / 11 / 16 级</li>
+          <li>桥上的<strong>治疗图腾</strong>每隔一阵刷一次，走过去捡</li>
+          <li>5 分钟和 12 分钟各来一次<strong>海克斯事件</strong>：无限火力、战斗雪橇、海克斯巨兽、赏金猎杀</li>
+        </ul></div>
+      </div>
+      <nav class="menu"><button class="big" data-act="closeHow">知道了<small>Esc</small></button></nav>
+    </div>
+  </div>
+
+  <!-- 暂停菜单 -->
+  <div id="menu" class="modal" hidden>
+    <div class="modalBox">
+      <h2>菜单</h2>
+      <nav class="menu column">
+        <button class="big" data-act="resume">继续<small>Esc</small></button>
+        <button data-act="settings">设置</button>
+        <button data-act="how">怎么玩</button>
+        <button data-act="restart">重新开始</button>
+        <button data-act="title">回到标题</button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
